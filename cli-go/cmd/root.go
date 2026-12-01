@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"os"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -38,13 +39,11 @@ func Execute(in io.Reader, out, errOut io.Writer) int {
 	root := NewRoot(in, out, errOut)
 	root.SetArgs(osArgs)
 	if err := root.Execute(); err != nil {
-		var apiErr *graph.Error
-		if errors.As(err, &apiErr) {
+		if _, ok := errors.AsType[*graph.Error](err); ok {
 			fmt.Fprintln(errOut, "Error:", err)
 			return 3
 		}
-		var netErr *transportError
-		if errors.As(err, &netErr) {
+		if _, ok := errors.AsType[*transportError](err); ok {
 			fmt.Fprintln(errOut, "Error:", err)
 			return 4
 		}
@@ -305,7 +304,6 @@ func (a *app) analyticsCmd() *cobra.Command {
 		{"pricing", "Delivered messages and cost per pricing category (per-message pricing)", "pricing_analytics", "DAILY", "HALF_HOUR,DAILY,MONTHLY",
 			"COUNTRY,PHONE,PRICING_CATEGORY,PRICING_TYPE,TIER"},
 	} {
-		m := m
 		w := &window{}
 		sub := &cobra.Command{Use: m.use, Short: m.short, Args: cobra.NoArgs,
 			RunE: func(cmd *cobra.Command, args []string) error {
@@ -318,7 +316,7 @@ func (a *app) analyticsCmd() *cobra.Command {
 					return err
 				}
 				g := strings.ToUpper(w.granularity)
-				if !contains(strings.Split(m.allowed, ","), g) {
+				if !slices.Contains(strings.Split(m.allowed, ","), g) {
 					return fmt.Errorf("--granularity for %s is one of %s", m.use, m.allowed)
 				}
 				filters := []graph.Filter{{Name: "start", Value: strconv.FormatInt(start, 10)}, {Name: "end", Value: strconv.FormatInt(end, 10)},
@@ -341,7 +339,7 @@ func (a *app) analyticsCmd() *cobra.Command {
 				}
 				dims := upper(w.dimensions)
 				for _, d := range dims {
-					if !contains(strings.Split(m.dims, ","), d) {
+					if !slices.Contains(strings.Split(m.dims, ","), d) {
 						return fmt.Errorf("--dimension for %s is one of %s", m.use, m.dims)
 					}
 				}
@@ -357,15 +355,6 @@ func (a *app) analyticsCmd() *cobra.Command {
 		c.AddCommand(sub)
 	}
 	return c
-}
-
-func contains(list []string, value string) bool {
-	for _, item := range list {
-		if item == value {
-			return true
-		}
-	}
-	return false
 }
 
 func upper(values []string) []string {
