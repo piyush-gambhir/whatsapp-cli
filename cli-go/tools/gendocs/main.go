@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"sort"
+	"slices"
 	"strings"
 
 	"github.com/piyush-gambhir/whatsapp-cli/cli-go/cmd"
@@ -29,7 +29,7 @@ func main() {
 			fmt.Printf("\n```text\n%s```\n", c.LocalNonPersistentFlags().FlagUsages())
 		}
 		children := c.Commands()
-		sort.Slice(children, func(i, j int) bool { return children[i].Name() < children[j].Name() })
+		slices.SortFunc(children, func(a, b *cobra.Command) int { return strings.Compare(a.Name(), b.Name()) })
 		for _, child := range children {
 			walk(child)
 		}

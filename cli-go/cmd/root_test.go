@@ -73,7 +73,7 @@ func TestAnalyticsExpressions(t *testing.T) {
 		t.Fatal(errOut)
 	}
 	want := `pricing_analytics.start(1790812800).end(1791417600).granularity(DAILY).country_codes(["IN"]).dimensions(["PRICING_CATEGORY","COUNTRY"])`
-	if fields := strings.SplitN((*got)[0].query, "|", 2)[0]; fields != want {
+	if fields, _, _ := strings.Cut((*got)[0].query, "|"); fields != want {
 		t.Fatalf("got  %s\nwant %s", fields, want)
 	}
 	if code, _, errOut := run(t, srv, "analytics", "messages", "--granularity", "DAILY", "--from", "2026-10-01", "--to", "2026-10-02"); code == 0 ||
