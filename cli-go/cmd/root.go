@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"os"
 	"regexp"
+	"runtime/debug"
 	"slices"
 	"strconv"
 	"strings"
@@ -35,10 +36,19 @@ type app struct {
 	now         func() time.Time
 }
 
-func Execute(in io.Reader, out, errOut io.Writer) int {
+func Execute(in io.Reader, out, errOut io.Writer) (code int) {
 	root := NewRoot(in, out, errOut)
+	defer func() {
+		if r := recover(); r != nil {
+			err := fmt.Errorf("panic: %v\n%s", r, debug.Stack())
+			recordFailure(root, osArgs, err)
+			fmt.Fprintf(errOut, "whatsapp crashed: %v\nThis is a bug. Report it (details are scrubbed first):\n  whatsapp report-bug -t \"crash: <what you ran>\"\n", r)
+			code = 2
+		}
+	}()
 	root.SetArgs(osArgs)
 	if err := root.Execute(); err != nil {
+		recordFailure(root, osArgs, err)
 		if _, ok := errors.AsType[*graph.Error](err); ok {
 			fmt.Fprintln(errOut, "Error:", err)
 			return 3
@@ -74,7 +84,7 @@ func NewRoot(in io.Reader, out, errOut io.Writer) *cobra.Command {
 		}
 		return nil
 	}
-	root.AddCommand(a.accountCmd(), a.numbersCmd(), a.templatesCmd(), a.analyticsCmd(), a.commandsCmd())
+	root.AddCommand(a.accountCmd(), a.numbersCmd(), a.templatesCmd(), a.analyticsCmd(), a.commandsCmd(), a.reportBugCmd())
 	root.AddCommand(&cobra.Command{Use: "version", Short: "Print build information", Args: cobra.NoArgs, RunE: func(cmd *cobra.Command, args []string) error {
 		return a.print(map[string]any{"version": build.Version, "commit": build.Commit, "date": build.Date})
 	}})

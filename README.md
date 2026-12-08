@@ -50,13 +50,15 @@ whatsapp commands resolve -- numbers list    # agent-cli/v1: what would run, off
 | `templates list [--status] [--after]` | `GET /<WABA>/message_templates` |
 | `analytics messages` | `fields=analytics.start().end().granularity(DAY)` |
 | `analytics pricing` | `fields=pricing_analytics...` (per-message pricing) |
+| `report-bug` | none: files a scrubbed issue on GitHub (see Agents) |
 
 Settings come only from the environment: `WHATSAPP_ACCESS_TOKEN`,
 `WHATSAPP_BUSINESS_ACCOUNT_ID`, `WHATSAPP_API_VERSION` (default `v25.0`, at least
 `v24.0`). The token is sent in a header, never in a URL, and the `paging.next` and
 `paging.previous` URLs (which can carry it) are dropped from output; page with
 `--after <paging.cursors.after>`. Exit codes: 0 ok, 1 usage or local error, 3 a Graph
-API error (its code, subcode and trace id are printed), 4 the API could not be reached.
+API error (its code, subcode and trace id are printed), 4 the API could not be reached
+(2 means the CLI crashed: a bug). Setup and token handling are in [docs/CREDENTIALS.md](docs/CREDENTIALS.md).
 
 Analytics take `--from`/`--to` as `YYYY-MM-DD` (UTC; `--to` exclusive) or 10-digit unix
 seconds, within the last year. Filters are checked before any request: phone numbers
@@ -71,7 +73,9 @@ as of October 2026 and have not yet been run against a live account.
 
 ## Agents
 
-The agent skill is [`whatsapp/SKILL.md`](whatsapp/SKILL.md), and every command and flag is in [`docs/commands.md`](docs/commands.md) (generated with `make docs`). `whatsapp commands resolve -- <arguments>` shows offline, without credentials, which command, effect (always `read`) and flags the arguments would run.
+The agent skill is [`whatsapp/SKILL.md`](whatsapp/SKILL.md), the machine-readable manual is [`docs/llms.txt`](docs/llms.txt), and every command and flag is in [`docs/commands.md`](docs/commands.md) (generated with `make docs`). `whatsapp commands resolve -- <arguments>` shows offline, without credentials, which command, effect (`read` for everything but `report-bug`) and flags the arguments would run.
+
+`whatsapp report-bug -t "what broke"` files a public GitHub issue about the CLI itself, with the last failed command attached, so agents can report CLI bugs as they hit them. Values, phone numbers, account and number ids, emails, hosts and tokens are scrubbed first; `--dry-run` shows the report without filing it. It writes to GitHub, not WhatsApp, and needs no WhatsApp credentials, so the CLI stays read-only for WhatsApp.
 
 ## Development
 
