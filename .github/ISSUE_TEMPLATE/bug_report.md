@@ -6,6 +6,9 @@ labels: bug
 assignees: ''
 ---
 
+<!-- Quickest: run `whatsapp report-bug -t "what broke"`. It attaches the last failed
+command and error with private values removed, and files this for you. -->
+
 ## What happened?
 
 Describe expected and actual behavior.
