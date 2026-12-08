@@ -1,0 +1,110 @@
+# WhatsApp CLI
+
+> A read-only command-line interface for a WhatsApp Business Account (WABA) over Meta's WhatsApp Business Management API (Graph API). Reads the account, business phone numbers (quality rating, messaging limit), message templates and their review status, and message and pricing analytics. Every request is a `GET`; it cannot send messages or change anything. Output is JSON.
+
+This is the machine-readable manual for the `whatsapp` command-line tool, for LLMs and coding agents.
+
+## About
+
+- **Binary:** `whatsapp`
+- **Unaffiliated:** independent open-source project; not affiliated with or endorsed by Meta or WhatsApp.
+- **Platforms:** macOS, Linux, Windows (amd64, arm64). Go 1.27+ to build from source.
+- **Agent-friendly:** JSON on stdout, diagnostics on stderr, configuration only from environment variables, offline `commands resolve`, distinct exit codes for local, Graph API and network errors.
+- **Read-only by design:** no command sends anything but a `GET` to the Graph API. The one exception to "writes nothing" is `report-bug`, which files an issue on GitHub (never on WhatsApp).
+
+## Links
+
+- Source: https://github.com/piyush-gambhir/whatsapp-cli
+- Skill: https://github.com/piyush-gambhir/whatsapp-cli/blob/main/whatsapp/SKILL.md
+- Full command reference: https://github.com/piyush-gambhir/whatsapp-cli/blob/main/docs/commands.md
+- Auth guide: https://github.com/piyush-gambhir/whatsapp-cli/blob/main/docs/CREDENTIALS.md
+
+## Install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/piyush-gambhir/whatsapp-cli/main/install.sh | sh
+```
+
+There is no self-update command; rerun the installer (optionally with `VERSION=vX.Y.Z`) to upgrade.
+
+## Authenticate
+
+No login and no config file. Set:
+
+- `WHATSAPP_ACCESS_TOKEN`: a Meta system user access token with the `whatsapp_business_management` permission (required for API commands).
+- `WHATSAPP_BUSINESS_ACCOUNT_ID`: the numeric WABA id (required for `account`, `numbers list`, `templates`, `analytics`).
+- `WHATSAPP_API_VERSION`: optional Graph API version, default `v25.0`, must be `v24.0` or later.
+
+The token is sent only in an `Authorization: Bearer` header, never in a URL.
+
+## Global flags
+
+`-o/--output json` (the only format), `-h/--help`, `-v/--version`.
+
+## Commands
+
+### account
+
+- `whatsapp account get`: name, currency, timezone, template namespace, review status.
+
+### analytics
+
+Time window: `--from`/`--to` as `YYYY-MM-DD` (UTC, `--to` exclusive) or 10-digit unix seconds, within the last year; default the last 7 days. Filters: `--phone` (repeatable; normalised to digits), `--country` (repeatable 2-letter codes).
+
+- `whatsapp analytics messages`: messages sent and delivered. `--granularity HALF_HOUR|DAY|MONTH` (default `DAY`).
+- `whatsapp analytics pricing`: delivered messages and cost per pricing category (per-message pricing). `--granularity HALF_HOUR|DAILY|MONTHLY` (default `DAILY`), `--dimension COUNTRY|PHONE|PRICING_CATEGORY|PRICING_TYPE|TIER` (repeatable).
+
+### commands
+
+- `whatsapp commands resolve -- <arguments>`: offline, without credentials, prints the command, `effect`, flags and args that the arguments would run, using the real parser (agent-cli/v1). Fails for arguments that name no runnable command.
+
+### completion
+
+`whatsapp completion bash|zsh|fish|powershell`: shell completion script.
+
+### numbers
+
+- `whatsapp numbers list [--after CURSOR]` (alias `phone-numbers`): numbers with quality rating, status, throughput and messaging limit.
+- `whatsapp numbers get <phone-number-id>`: one number by its numeric id (not the phone number).
+
+### report-bug
+
+File a scrubbed bug report about this CLI. See "Reporting bugs".
+
+### templates
+
+- `whatsapp templates list`: templates with status, category, language, quality score and rejection reason. `--status APPROVED|PENDING|REJECTED|PAUSED|DISABLED|IN_APPEAL`, `--category MARKETING|UTILITY|AUTHENTICATION`, `--name`, `--limit 1-500` (default 100), `--after CURSOR`.
+
+### version
+
+`whatsapp version`: version, commit and build date as JSON.
+
+## Reporting bugs
+
+`whatsapp report-bug -t "<what broke>" -d "<what you ran, expected, got>"` files a public GitHub issue on
+piyush-gambhir/whatsapp-cli (label `agent-report`) through `gh`, or prints a prefilled link without it.
+The last failed command (within 15 minutes) and its error are attached. Everything is scrubbed first:
+the command keeps only command words and flag names; the values typed on it are also removed from the
+error, as are tokens, emails, URLs, hosts, IPs, phone numbers, account and phone number ids (any number
+of 6 or more digits; dates stay), short mixed ids, names after words like "account" or "user",
+bracketed and quoted text, and non-English words; Graph trace ids are dropped. Reports are public:
+keep names, phone numbers, ids and message content out of the title and description. An open report
+with the same title gets a comment instead. Limit: 5 a day. `--dry-run` prints the report as JSON
+without filing. It needs no WhatsApp credentials and sends nothing to Meta, so it fits the CLI's
+read-only design. Use it for CLI bugs, not for token, permission, input or Meta outage errors.
+
+Turn reporting off with `NO_BUG_REPORTS=1` (every CLI that has report-bug) or
+`WHATSAPP_NO_BUG_REPORTS=1`: no failure is recorded and `report-bug` refuses to file.
+
+## Conventions
+
+- Output is the Graph response as JSON, except `paging.next` and `paging.previous`, which can carry the token and are removed. Page with `--after <paging.cursors.after>`.
+- Inputs are validated before any request: numeric ids, phone numbers, country codes, dimensions, granularity, time window, cursor text.
+- Exit codes: 0 ok; 1 usage or local error; 2 crash (a bug: use `report-bug`); 3 Graph API error (message, code, subcode and trace id printed); 4 API unreachable.
+- Errors go to stderr as `Error: <message>`.
+- Empty analytics are real results. Conversation analytics, template analytics and messaging-limit history are not available.
+- No background requests and no update check.
+
+## Environment
+
+`WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_BUSINESS_ACCOUNT_ID`, `WHATSAPP_API_VERSION`, `WHATSAPP_GRAPH_URL` (tests only), `WHATSAPP_NO_BUG_REPORTS`, `XDG_CONFIG_HOME` (location of report-bug state). State: `~/.config/whatsapp-cli/` holds only the scrubbed last failure and the report-bug rate limit.

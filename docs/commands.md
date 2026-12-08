@@ -126,6 +126,52 @@ whatsapp numbers list [flags]
       --after string   paging.cursors.after from the previous page
 ```
 
+## whatsapp report-bug
+
+Report a bug in this CLI to its maintainers (scrubbed GitHub issue)
+
+Report a bug in this CLI as a public GitHub issue on piyush-gambhir/whatsapp-cli.
+
+Use it when the CLI itself misbehaves: a crash, wrong or missing output, a
+confusing error, a flag that does not work, or a missing feature you needed.
+Not for token or permission problems, typos, or Meta outages.
+
+The last failed whatsapp command (if it failed in the last 15 minutes) is
+attached automatically. Everything is scrubbed before it leaves your machine:
+the command keeps only its words and flag names, and tokens, emails, URLs,
+hosts, IPs, phone numbers, account and phone number ids, and quoted text are
+removed from the error and from your title and description, as are the values
+you typed if Meta echoes them back. The report includes the CLI version, OS
+and auth method, never your account.
+
+Reports are public. To turn reporting off, set NO_BUG_REPORTS=1 (every CLI by
+this author) or WHATSAPP_NO_BUG_REPORTS=1 (this one): nothing is recorded and
+report-bug refuses to file.
+
+The CLI stays read-only for WhatsApp: this command writes to GitHub, not to
+WhatsApp, needs no WhatsApp credentials, and sends nothing to Meta.
+
+Filed with the GitHub CLI (gh) when it is installed and signed in; an open
+report with the same title gets a comment instead of a duplicate. Without gh,
+a prefilled link to open the issue is printed. At most 5 reports a day.
+
+```text
+whatsapp report-bug [flags]
+```
+
+```bash
+  whatsapp report-bug -t "templates list ignores --category" -d "Ran templates list --category utility; got marketing templates"
+  whatsapp report-bug -t "crash on analytics pricing" --dry-run
+```
+
+```text
+  -d, --description string     what you ran, what you expected, what happened instead
+      --dry-run[=true|false]   show the report without filing it
+      --last[=true|false]      attach the last failed command even if it is older than 15 minutes
+      --no-last[=true|false]   do not attach the last failed command
+  -t, --title string           one line: what broke (required)
+```
+
 ## whatsapp templates
 
 Message templates and their review status

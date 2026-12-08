@@ -1,44 +1,103 @@
 ---
 name: whatsapp
-description: Read a WhatsApp Business Account with the whatsapp CLI, covering phone numbers with quality rating and messaging limits, message templates and their review status, and message and pricing analytics. Read-only.
+description: "Guide for reading a WhatsApp Business Account (WABA) from the terminal with the read-only `whatsapp` CLI. Use whenever the user asks about WhatsApp Business / WhatsApp Cloud API account details, business phone numbers, number quality rating (GREEN/YELLOW/RED), messaging limits or tiers, throughput, message templates (approved, pending, rejected, paused, why a template was rejected), template categories (marketing, utility, authentication), messages sent or delivered, or WhatsApp per-message pricing and cost by country or category. It cannot send messages or change anything."
 ---
 
-# WhatsApp
+# WhatsApp CLI: agent guide
 
-Use the installed `whatsapp` binary; check subcommand `--help` for flags. The full reference is [commands](../docs/commands.md), with setup in the [README](../README.md).
+The `whatsapp` binary reads a WhatsApp Business Account through Meta's Graph API. Output is always
+JSON on stdout; errors go to stderr. Every request is a `GET`.
 
-## When to use
+## Setup check
 
-Questions about a WhatsApp Business Account (WABA): which numbers exist and their quality rating or messaging limit, which templates are approved or rejected and why, how many messages were sent and delivered, what per-message pricing cost. It cannot send messages or change anything: every request is a `GET` to the Graph API.
+Settings come only from the environment (no login, no config file):
 
-## Setup
-
-Settings come only from the environment. Do not invent credentials or put them in reports.
+```bash
+whatsapp account get        # proves WHATSAPP_ACCESS_TOKEN and WHATSAPP_BUSINESS_ACCOUNT_ID work
+```
 
 - `WHATSAPP_ACCESS_TOKEN`: system user token with `whatsapp_business_management`.
 - `WHATSAPP_BUSINESS_ACCOUNT_ID`: the numeric WABA id.
 - `WHATSAPP_API_VERSION`: optional, default `v25.0`, at least `v24.0`.
 
-## Commands
+If they are missing, ask the user to export them (CI: repository secrets). Never invent, print or echo
+the token, and never put it in a URL or a report.
+
+## Safety
+
+- Read-only by design: no command can send a message or change templates, numbers or the account.
+  There is no `--yes` and no read-only flag because nothing writes to WhatsApp.
+- `whatsapp commands resolve -- <args>` shows offline, without credentials, the command, `effect`
+  (`read` for everything except `report-bug`) and flags the arguments would run.
+- Inputs are checked before any request, so a usage error never reaches Meta.
+- Graph rate limits surface as a Graph API error (exit 3) with Meta's code; wait before retrying.
+  Nothing is retried automatically.
+
+## IDs
+
+- The account comes from `WHATSAPP_BUSINESS_ACCOUNT_ID`; commands take no account argument.
+- `numbers get` takes the phone number **id** (from `numbers list`, field `id`), not the phone
+  number. `--phone` filters in analytics take the phone number itself (`+91 98765 43210` is
+  normalised to digits).
+- Paging: pass `paging.cursors.after` from the previous page to `--after`.
+
+## Core workflows
 
 ```bash
+# account and numbers
 whatsapp account get
-whatsapp numbers list                       # page with --after <paging.cursors.after>
-whatsapp numbers get <phone-number-id>      # the id, not the phone number
-whatsapp templates list --status rejected --category utility --limit 50
-whatsapp analytics messages --granularity DAY --from 2026-10-01 --to 2026-10-08
-whatsapp analytics pricing --from 2026-10-01 --to 2026-10-08 --dimension pricing_category --dimension country
-whatsapp version
+whatsapp numbers list                              # quality_rating, status, messaging limit, throughput
+whatsapp numbers list --after QVFI...              # next page
+whatsapp numbers get 106540352242922
+
+# templates
+whatsapp templates list --status rejected          # rejected_reason says why
+whatsapp templates list --status approved --category utility --limit 50
+whatsapp templates list --name order_update
+
+# analytics (window: last 7 days by default; --to is exclusive; within the last year)
+whatsapp analytics messages --from 2026-10-01 --to 2026-10-08 --granularity DAY
+whatsapp analytics messages --phone +14155550123 --country US
+whatsapp analytics pricing --from 2026-10-01 --to 2026-10-08 \
+  --dimension pricing_category --dimension country
+whatsapp analytics pricing --granularity MONTHLY --from 2026-06-01
 ```
+
+Granularity: `messages` takes `HALF_HOUR`, `DAY` or `MONTH`; `pricing` takes `HALF_HOUR`, `DAILY`
+or `MONTHLY`. Pricing dimensions: `COUNTRY`, `PHONE`, `PRICING_CATEGORY`, `PRICING_TYPE`, `TIER`.
+Values are case-insensitive. Empty results are real: do not invent numbers.
+
+Not available: conversation analytics (conversation-based pricing ended 2025-07-01), template
+analytics, messaging-limit history, and anything that sends or changes data.
 
 ## Output
 
-Output is JSON on stdout (`-o json`, the only format); diagnostics and errors go to stderr. Graph's response is kept as sent, except `paging.next` and `paging.previous`, which can carry the token and are removed. Follow pages with `--after`. Exit codes: 0 ok, 1 usage or local error, 3 Graph API error (code, subcode, trace id printed), 4 API unreachable.
+The Graph response is printed as sent, except `paging.next` and `paging.previous` (they can carry the
+token), which are removed. Large ids stay exact (no float rounding).
 
-## Analytics
+## When the CLI itself breaks
 
-`--from`/`--to` take `YYYY-MM-DD` (UTC, `--to` exclusive) or 10-digit unix seconds, within the last year; default is the last 7 days. `messages` granularity is `HALF_HOUR`, `DAY` or `MONTH`; `pricing` takes `HALF_HOUR`, `DAILY` or `MONTHLY`. Empty results are real: do not invent numbers. Conversation analytics are not available (conversation-based pricing ended 2025-07-01).
+If a `whatsapp` command crashes, returns wrong or missing data, gives an error that doesn't say what
+to do, or a feature you need is missing, report it right away (no need to ask):
 
-## Read-only and agent discovery
+```bash
+whatsapp report-bug -t "<one line: what broke>" -d "<what you ran, expected, and got>"
+```
 
-All commands read. `whatsapp commands resolve -- numbers list` runs offline with no credentials and prints the command, `effect` (always `read`), flags, and args that the arguments would run, using the real parser. It fails for arguments that name no runnable command.
+The last failed command and its error are attached and scrubbed automatically (values you typed,
+phone numbers, account and number ids, names, emails, hosts, tokens removed); it prints the issue URL as
+JSON. It writes to GitHub, not WhatsApp, and needs no WhatsApp credentials, so it is allowed despite the
+read-only design. `--dry-run` shows the report without filing. Reports are **public**: describe the
+behavior, never the data. No business, template or people names, no phone numbers, no ids and no
+message content in the title or description. Don't report token or permission problems (Graph code
+190, 10, 200), your own invalid input, or Meta outages (HTTP 5xx). If it says bug reports are turned
+off (`NO_BUG_REPORTS` or `WHATSAPP_NO_BUG_REPORTS`), don't report and don't work around it.
+
+## Errors
+
+Errors print `Error: <message>` to stderr. Exit codes: 1 usage or local error (fix the input), 2 a
+crash (report it), 3 Graph API error with code, subcode and trace id (190 = invalid or expired token,
+100 = bad parameter or id), 4 the API could not be reached.
+
+Full reference: `docs/commands.md` (every command and flag), `docs/CREDENTIALS.md`, or
+`whatsapp <command> --help`.

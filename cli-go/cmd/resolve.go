@@ -65,6 +65,13 @@ func (a *app) commandsCmd() *cobra.Command {
 				return err
 			}
 			res := resolution{Command: target.CommandPath(), Effect: "read", Flags: map[string]string{}, Args: target.Flags().Args()}
+			if target.Name() == "report-bug" {
+				// files a GitHub issue (never touches WhatsApp) unless --dry-run
+				res.Conditional = true
+				if dry, _ := target.Flags().GetBool("dry-run"); !dry {
+					res.Effect = "external-write"
+				}
+			}
 			target.Flags().Visit(func(f *pflag.Flag) { res.Flags[f.Name] = f.Value.String() })
 			return a.print(res)
 		}})

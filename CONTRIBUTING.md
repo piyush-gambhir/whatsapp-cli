@@ -11,7 +11,7 @@ make docs
 
 Run `gofmt -w .` within `cli-go/` after Go changes. HTTP tests must use `httptest` servers and must not contact Meta. Never commit access tokens, phone numbers, or captured customer data.
 
-Command composition lives in `cli-go/cmd` and the Graph client in `cli-go/internal/graph`. Keep local input validation ahead of any network request, and keep the CLI read-only: no command may issue anything but a `GET`.
+Command composition lives in `cli-go/cmd`, the Graph client in `cli-go/internal/graph`, and bug-report scrubbing in `cli-go/internal/report` (shared verbatim with the sibling CLIs). Keep local input validation ahead of any network request, and keep the CLI read-only: no command may issue anything but a `GET` to the Graph API (`report-bug` talks only to GitHub). When commands or flags change, update `README.md`, `whatsapp/SKILL.md` and `docs/llms.txt`, and run `make docs`.
 
 Submit changes through a pull request. Commits must be signed. The default branch requires linear history, resolved review threads, and passing Go CI and CodeQL checks; squash or rebase merges are supported.
 
