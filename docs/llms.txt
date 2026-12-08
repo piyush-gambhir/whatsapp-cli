@@ -84,12 +84,17 @@ File a scrubbed bug report about this CLI. See "Reporting bugs".
 `whatsapp report-bug -t "<what broke>" -d "<what you ran, expected, got>"` files a public GitHub issue on
 piyush-gambhir/whatsapp-cli (label `agent-report`) through `gh`, or prints a prefilled link without it.
 The last failed command (within 15 minutes) and its error are attached. Everything is scrubbed first:
-the command keeps only command words and flag names; tokens, emails, URLs, hosts, IPs, phone numbers,
-account and phone number ids (any number of 9 or more digits) and quoted text are removed; Graph trace
-ids are dropped. An open report with the same title gets a comment instead. Limit: 5 a day.
-`--dry-run` prints the report as JSON without filing. It needs no WhatsApp credentials and sends
-nothing to Meta, so it fits the CLI's read-only design. Use it for CLI bugs, not for token,
-permission, input or Meta outage errors.
+the command keeps only command words and flag names; the values typed on it are also removed from the
+error, as are tokens, emails, URLs, hosts, IPs, phone numbers, account and phone number ids (any number
+of 6 or more digits; dates stay), short mixed ids, names after words like "account" or "user",
+bracketed and quoted text, and non-English words; Graph trace ids are dropped. Reports are public:
+keep names, phone numbers, ids and message content out of the title and description. An open report
+with the same title gets a comment instead. Limit: 5 a day. `--dry-run` prints the report as JSON
+without filing. It needs no WhatsApp credentials and sends nothing to Meta, so it fits the CLI's
+read-only design. Use it for CLI bugs, not for token, permission, input or Meta outage errors.
+
+Turn reporting off with `NO_BUG_REPORTS=1` (every CLI that has report-bug) or
+`WHATSAPP_NO_BUG_REPORTS=1`: no failure is recorded and `report-bug` refuses to file.
 
 ## Conventions
 
@@ -102,4 +107,4 @@ permission, input or Meta outage errors.
 
 ## Environment
 
-`WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_BUSINESS_ACCOUNT_ID`, `WHATSAPP_API_VERSION`, `WHATSAPP_GRAPH_URL` (tests only), `XDG_CONFIG_HOME` (location of report-bug state). State: `~/.config/whatsapp-cli/` holds only the scrubbed last failure and the report-bug rate limit.
+`WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_BUSINESS_ACCOUNT_ID`, `WHATSAPP_API_VERSION`, `WHATSAPP_GRAPH_URL` (tests only), `WHATSAPP_NO_BUG_REPORTS`, `XDG_CONFIG_HOME` (location of report-bug state). State: `~/.config/whatsapp-cli/` holds only the scrubbed last failure and the report-bug rate limit.

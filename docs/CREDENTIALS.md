@@ -11,6 +11,7 @@ nothing secret is ever written to disk.
 | `WHATSAPP_BUSINESS_ACCOUNT_ID` | for `account`, `numbers list`, `templates`, `analytics` | Numeric WhatsApp Business Account (WABA) id |
 | `WHATSAPP_API_VERSION` | no | Graph API version, default `v25.0`, at least `v24.0` |
 | `WHATSAPP_GRAPH_URL` | no | Graph API base URL override, for tests only |
+| `WHATSAPP_NO_BUG_REPORTS` / `NO_BUG_REPORTS` | no | Turn off `report-bug` and the recording of failed commands |
 | `XDG_CONFIG_HOME` | no | Moves the report-bug state directory (see below) |
 
 There is a single auth method: a bearer access token. There is no precedence to resolve: if

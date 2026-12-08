@@ -20,6 +20,7 @@ import (
 
 	"github.com/piyush-gambhir/whatsapp-cli/cli-go/internal/build"
 	"github.com/piyush-gambhir/whatsapp-cli/cli-go/internal/graph"
+	"github.com/piyush-gambhir/whatsapp-cli/cli-go/internal/report"
 )
 
 var clock = time.Now
@@ -42,7 +43,10 @@ func Execute(in io.Reader, out, errOut io.Writer) (code int) {
 		if r := recover(); r != nil {
 			err := fmt.Errorf("panic: %v\n%s", r, debug.Stack())
 			recordFailure(root, osArgs, err)
-			fmt.Fprintf(errOut, "whatsapp crashed: %v\nThis is a bug. Report it (details are scrubbed first):\n  whatsapp report-bug -t \"crash: <what you ran>\"\n", r)
+			fmt.Fprintf(errOut, "whatsapp crashed: %v\n", r)
+			if off, _ := report.Disabled("whatsapp"); !off {
+				fmt.Fprintf(errOut, "This is a bug. Report it (details are scrubbed first):\n  whatsapp report-bug -t \"crash: <what you ran>\"\n")
+			}
 			code = 2
 		}
 	}()

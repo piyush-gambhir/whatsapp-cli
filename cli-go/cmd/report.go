@@ -76,8 +76,13 @@ The last failed whatsapp command (if it failed in the last 15 minutes) is
 attached automatically. Everything is scrubbed before it leaves your machine:
 the command keeps only its words and flag names, and tokens, emails, URLs,
 hosts, IPs, phone numbers, account and phone number ids, and quoted text are
-removed from the error and from your title and description. The report
-includes the CLI version, OS and auth method, never your account.
+removed from the error and from your title and description, as are the values
+you typed if Meta echoes them back. The report includes the CLI version, OS
+and auth method, never your account.
+
+Reports are public. To turn reporting off, set NO_BUG_REPORTS=1 (every CLI by
+this author) or WHATSAPP_NO_BUG_REPORTS=1 (this one): nothing is recorded and
+report-bug refuses to file.
 
 The CLI stays read-only for WhatsApp: this command writes to GitHub, not to
 WhatsApp, needs no WhatsApp credentials, and sends nothing to Meta.
@@ -133,8 +138,9 @@ func failedRecently(at string) bool {
 	return err == nil && time.Since(t) < recentFailure
 }
 
-// maskedCommandLine renders args with every value replaced, for bug reports.
-func maskedCommandLine(root *cobra.Command, args []string) string {
+// maskedCommandLine renders args with every value replaced, for bug reports,
+// and returns the values so they can be removed from the error text too.
+func maskedCommandLine(root *cobra.Command, args []string) (string, []string) {
 	cur := root
 	isCommand := func(word string, _ int) bool {
 		for _, c := range cur.Commands() {
@@ -161,7 +167,7 @@ func maskedCommandLine(root *cobra.Command, args []string) string {
 		}
 		return false
 	}
-	return report.MaskArgs("whatsapp", args, isCommand, takesValue)
+	return report.MaskArgsValues("whatsapp", args, isCommand, takesValue)
 }
 
 // recordFailure keeps a scrubbed copy of a failed command for report-bug.
@@ -173,5 +179,8 @@ func recordFailure(root *cobra.Command, args []string, err error) {
 	if apiErr, ok := errors.AsType[*graph.Error](err); ok {
 		err = fmt.Errorf("graph API %d (code %d, subcode %d, type %s): %s", apiErr.Status, apiErr.Code, apiErr.Subcode, apiErr.Type, apiErr.Message)
 	}
-	report.RecordFailure(reportConfig(), maskedCommandLine(root, args), err)
+	rc := reportConfig()
+	masked, values := maskedCommandLine(root, args)
+	rc.Values = values
+	report.RecordFailure(rc, masked, err)
 }

@@ -18,6 +18,8 @@ func TestMain(m *testing.M) {
 		panic(err)
 	}
 	os.Setenv("XDG_CONFIG_HOME", dir)
+	os.Unsetenv("NO_BUG_REPORTS")
+	os.Unsetenv("WHATSAPP_NO_BUG_REPORTS")
 	code := m.Run()
 	os.RemoveAll(dir)
 	os.Exit(code)
@@ -134,5 +136,48 @@ func TestReportBugResolvesAsExternalWrite(t *testing.T) {
 		if err := json.Unmarshal(out.Bytes(), &got); err != nil || got.Effect != want || !got.Conditional {
 			t.Errorf("%s: %+v %v", args, got, err)
 		}
+	}
+}
+
+func TestReportBugRemovesTypedValuesFromError(t *testing.T) {
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	fakeGH(t, `[]`)
+	srv, _ := fake(t, 400, `{"error":{"message":"no template zorblaxco_promo in this account","type":"OAuthException","code":100}}`)
+	t.Setenv("WHATSAPP_GRAPH_URL", srv.URL)
+	t.Setenv("WHATSAPP_ACCESS_TOKEN", "EAAG-secret")
+	t.Setenv("WHATSAPP_BUSINESS_ACCOUNT_ID", "1029")
+	if code, _, _ := execArgs(t, "templates", "list", "--name", "zorblaxco_promo"); code == 0 {
+		t.Fatal("expected a Graph error")
+	}
+	code, out, errOut := execArgs(t, "report-bug", "-t", "templates list fails", "--dry-run")
+	if code != 0 || !strings.Contains(out, "### Error") || !strings.Contains(out, "code 100") {
+		t.Fatalf("%d %q %q", code, out, errOut)
+	}
+	if strings.Contains(strings.ToLower(out), "zorblaxco") {
+		t.Fatalf("report kept a typed value:\n%s", out)
+	}
+}
+
+func TestReportBugOffSwitch(t *testing.T) {
+	cfg := t.TempDir()
+	t.Setenv("XDG_CONFIG_HOME", cfg)
+	log := fakeGH(t, `[]`)
+	srv, _ := fake(t, 400, `{"error":{"message":"Unsupported get request","type":"GraphMethodException","code":100}}`)
+	t.Setenv("WHATSAPP_GRAPH_URL", srv.URL)
+	t.Setenv("WHATSAPP_ACCESS_TOKEN", "EAAG-secret")
+	t.Setenv("WHATSAPP_BUSINESS_ACCOUNT_ID", "1029")
+	t.Setenv("WHATSAPP_NO_BUG_REPORTS", "1")
+	if code, _, _ := execArgs(t, "numbers", "get", "1065"); code == 0 {
+		t.Fatal("expected a Graph error")
+	}
+	if _, err := os.Stat(filepath.Join(cfg, "whatsapp-cli", "last-failure.json")); err == nil {
+		t.Fatal("a failure was recorded with WHATSAPP_NO_BUG_REPORTS=1")
+	}
+	code, _, errOut := execArgs(t, "report-bug", "-t", "something broke")
+	if code == 0 || !strings.Contains(errOut, "WHATSAPP_NO_BUG_REPORTS") {
+		t.Fatalf("report-bug while off: %d %q", code, errOut)
+	}
+	if calls, _ := os.ReadFile(log); len(calls) != 0 {
+		t.Fatalf("gh was called while reporting is off: %s", calls)
 	}
 }

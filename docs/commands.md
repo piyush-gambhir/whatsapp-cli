@@ -140,8 +140,13 @@ The last failed whatsapp command (if it failed in the last 15 minutes) is
 attached automatically. Everything is scrubbed before it leaves your machine:
 the command keeps only its words and flag names, and tokens, emails, URLs,
 hosts, IPs, phone numbers, account and phone number ids, and quoted text are
-removed from the error and from your title and description. The report
-includes the CLI version, OS and auth method, never your account.
+removed from the error and from your title and description, as are the values
+you typed if Meta echoes them back. The report includes the CLI version, OS
+and auth method, never your account.
+
+Reports are public. To turn reporting off, set NO_BUG_REPORTS=1 (every CLI by
+this author) or WHATSAPP_NO_BUG_REPORTS=1 (this one): nothing is recorded and
+report-bug refuses to file.
 
 The CLI stays read-only for WhatsApp: this command writes to GitHub, not to
 WhatsApp, needs no WhatsApp credentials, and sends nothing to Meta.
