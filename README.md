@@ -82,3 +82,10 @@ The agent skill is [`whatsapp/SKILL.md`](whatsapp/SKILL.md), the machine-readabl
 ```bash
 make test vet build   # cli-go/bin/whatsapp
 ```
+
+## Website workspace
+
+The product site lives in [`web`](web). From the repository root, run
+`make web-dev` for a local preview on port 3000 (Python 3 and npm), or
+`make web-check` to check the scripts and links and build the static site in
+`web/.output` with Node.js. The website has no runtime dependencies.
