@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WhatsApp CLI | Check your business messaging metrics</title>
+    <meta
+      name="description"
+      content="Check number quality, template reviews and daily analytics for a WhatsApp Business Account. Every request is read-only."
+    />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body id="top" style="--tone: #a4edc9">
+    <header>
+      <div class="wrap">
+        <nav aria-label="Main">
+          <a href="#top" class="brand"
+            ><img
+              class="mark"
+              src="brands/whatsapp.png"
+              alt=""
+              width="24"
+              height="24"
+            />WhatsApp CLI</a
+          >
+          <a href="#examples">Examples</a><a href="#setup">Setup</a>
+          <a href="#commands">Docs</a
+          ><a href="https://github.com/piyush-gambhir/whatsapp-cli"
+            ><img
+              class="mark"
+              src="brands/github.png"
+              alt=""
+              width="24"
+              height="24"
+            />GitHub</a
+          >
+        </nav>
+        <div class="pitch">
+          <div>
+            <small
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m18 16 4-4-4-4" />
+                <path d="m6 8-4 4 4 4" />
+                <path d="m14.5 4-5 16" /></svg
+              >Business analytics CLI · Open source</small
+            >
+            <h1>Check your business messaging metrics</h1>
+            <p>
+              Check number quality, template reviews and daily analytics for a
+              WhatsApp Business Account. Every request is read-only.
+            </p>
+            <div class="actions">
+              <a class="action" href="#setup"
+                >Get started
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" /></svg
+              ></a>
+              <a href="#commands"
+                >Read docs
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" /></svg
+              ></a>
+            </div>
+          </div>
+          <div
+            role="group"
+            class="showcase list"
+            aria-label="Interactive preview"
+          >
+            <div class="surface">
+              <div class="chrome">
+                <img
+                  class="mark"
+                  src="brands/whatsapp.png"
+                  alt=""
+                  width="24"
+                  height="24"
+                /><strong>WhatsApp CLI</strong><small>Sample</small>
+              </div>
+              <div class="stage" aria-live="polite">
+                <div class="scene">
+                  <small
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+                      />
+                      <path
+                        d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+                      />
+                      <path
+                        d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+                      />
+                    </svg>
+                    Approved</small
+                  ><b>Order updates</b><span>Ready to use</span
+                  ><code
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    order_shipped · en_US</code
+                  >
+                </div>
+                <div class="scene" hidden>
+                  <small
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+                      />
+                      <path
+                        d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+                      />
+                      <path
+                        d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+                      />
+                    </svg>
+                    Pending</small
+                  ><b>Appointment reminder</b><span>Under review</span
+                  ><code
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    visit_reminder · en_GB</code
+                  >
+                </div>
+                <div class="scene" hidden>
+                  <small
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+                      />
+                      <path
+                        d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+                      />
+                      <path
+                        d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+                      />
+                    </svg>
+                    Rejected</small
+                  ><b>Seasonal offer</b><span>Needs revision</span
+                  ><code
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    summer_offer · en_US</code
+                  >
+                </div>
+              </div>
+              <div class="switch" role="group" aria-label="Preview options">
+                <button aria-pressed="true">Approved</button
+                ><button aria-pressed="false">Pending</button
+                ><button aria-pressed="false">Rejected</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="partners">
+        <span
+          ><img
+            class="mark"
+            src="brands/whatsapp.png"
+            alt=""
+            width="24"
+            height="24"
+          />WhatsApp Business</span
+        ><span
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+            />
+            <path
+              d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
+            />
+            <path
+              d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
+            /></svg
+          >Read-only access</span
+        ><span
+          ><svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
+            /></svg
+          >Daily metrics</span
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="story">
+        <h2>Review account health without sending a message</h2>
+        <p>
+          Switch between example template states. Use the read-only commands
+          below to check your own business numbers, template reviews and
+          delivery metrics.
+        </p>
+      </div>
+      <section id="examples">
+        <div>
+          <h2>Commands</h2>
+          <div class="choices" role="group" aria-label="Examples">
+            <button aria-controls="panel-0" aria-pressed="true">Numbers</button
+            ><button aria-controls="panel-1" aria-pressed="false">
+              Templates</button
+            ><button aria-controls="panel-2" aria-pressed="false">
+              Analytics
+            </button>
+          </div>
+        </div>
+        <div aria-live="polite" style="min-width: 0">
+          <div class="example" id="panel-0">
+            <pre><code>whatsapp numbers list</code></pre>
+            <p>
+              Check the quality rating and messaging limit for each business
+              number.
+            </p>
+          </div>
+          <div class="example" id="panel-1" hidden>
+            <pre><code>whatsapp templates list --status rejected</code></pre>
+            <p>
+              Filter templates by their review status to find ones that need
+              attention.
+            </p>
+          </div>
+          <div class="example" id="panel-2" hidden>
+            <pre><code>whatsapp analytics messages --granularity DAY</code></pre>
+            <p>Read messaging activity one day at a time.</p>
+          </div>
+        </div>
+      </section>
+      <section id="setup">
+        <div>
+          <h2>Get started</h2>
+          <p>
+            Run in a local checkout with Go 1.27+ and Make. Set
+            WHATSAPP_ACCESS_TOKEN and WHATSAPP_BUSINESS_ACCOUNT_ID in your
+            shell. Use a system user token with whatsapp_business_management.
+          </p>
+        </div>
+        <div class="install">
+          <pre><code>make install</code></pre>
+          <button class="copy">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path
+                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+              /></svg
+            ><span aria-live="polite">Copy</span>
+          </button>
+        </div>
+      </section>
+      <section id="commands">
+        <div>
+          <h2>Command reference</h2>
+          <label
+            >Find a command<input
+              type="text"
+              placeholder="Search commands or flags"
+              autocomplete="off"
+          /></label>
+          <p role="status"></p>
+        </div>
+        <div class="entries"><!-- reference --></div>
+      </section>
+      <section class="notes">
+        <div>
+          <h2>Common questions</h2>
+          <a href="https://github.com/piyush-gambhir/whatsapp-cli#readme"
+            ><svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 5v16" />
+              <path
+                d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"
+              />
+            </svg>
+            Project guide
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" /></svg
+          ></a>
+        </div>
+        <div>
+          <details>
+            <summary>
+              What permissions do I need?<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p>
+              Set a system user token with whatsapp_business_management and the
+              business account ID. Store both outside source control.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can it contact a customer?<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p>
+              The CLI only reads Graph API data. It cannot send a message, edit
+              templates or change a phone number.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can I check a command offline?<svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p>
+              Run whatsapp commands resolve -- numbers list to see the operation
+              without contacting the Graph API.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a href="#top" class="brand"
+          ><img
+            class="mark"
+            src="brands/whatsapp.png"
+            alt=""
+            width="24"
+            height="24"
+          />WhatsApp CLI</a
+        ><a href="#commands">Documentation</a
+        ><a href="https://github.com/piyush-gambhir/whatsapp-cli/issues"
+          >Issues
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M7 7h10v10" />
+            <path d="M7 17 17 7" /></svg
+        ></a>
+      </div>
+      <div class="credit">
+        Independent project. Product names and logos belong to their respective
+        owners. <a href="brands/sources.md">Logo sources</a>
+      </div>
+    </footer>
+  </body>
+</html>
