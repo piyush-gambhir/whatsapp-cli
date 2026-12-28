@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html
+  lang="en"
+  style="--accent: oklch(0.77 0.16 160); --highlight: oklch(0.9 0.17 100)"
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,485 +11,404 @@
       name="description"
       content="Check number quality, template reviews and daily analytics for a WhatsApp Business Account. Every request is read-only."
     />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0d10" />
+    <link rel="canonical" href="https://projects.piyushgambhir.com/whatsapp-cli/" />
+    <link rel="icon" href="brands/whatsapp.png" />
+    <link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="site.css" />
-    <script defer src="site.js"></script>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="module" src="site.js"></script>
   </head>
-  <body id="top" style="--tone: #a4edc9">
-    <header>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol>
+      <symbol id="shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4" /><path d="m18 2 4 4-4 4" /><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></symbol>
+      <symbol id="github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></symbol>
+      <symbol id="phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" /><path d="M12 18h.01" /></symbol>
+    </svg>
+
+    <header class="site-header on-field">
       <div class="wrap">
+        <a href="#top" class="brand"><img class="logo" src="brands/whatsapp.png" alt="" width="24" height="24" />WhatsApp CLI</a>
         <nav aria-label="Main">
-          <a href="#top" class="brand"
-            ><img
-              class="mark"
-              src="brands/whatsapp.png"
-              alt=""
-              width="24"
-              height="24"
-            />WhatsApp CLI</a
-          >
-          <a href="#examples">Examples</a><a href="#setup">Setup</a>
-          <a href="#commands">Docs</a
-          ><a href="https://github.com/piyush-gambhir/whatsapp-cli"
-            ><img
-              class="mark"
-              src="brands/github.png"
-              alt=""
-              width="24"
-              height="24"
-            />GitHub</a
-          >
+          <a href="#commands">Commands</a>
+          <a href="#questions" class="wide">Questions</a>
+          <a href="https://github.com/piyush-gambhir/whatsapp-cli" class="wide"><svg class="icon icon-fill" aria-hidden="true"><use href="#github" /></svg>GitHub</a>
+          <a href="#commands" class="find" aria-label="Search the commands"><svg class="icon" aria-hidden="true"><use href="#search" /></svg></a>
         </nav>
-        <div class="pitch">
-          <div>
-            <h1>Check your business messaging metrics</h1>
-            <p>
-              Check number quality, template reviews and daily analytics for a
-              WhatsApp Business Account. Every request is read-only.
-            </p>
-            <div class="actions">
-              <a class="action" href="#setup"
-                >Get started
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" /></svg
-              ></a>
-              <a href="#commands"
-                >Read docs
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M7 7h10v10" />
-                  <path d="M7 17 17 7" /></svg
-              ></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <a class="print-scene" href="#preview"
-        ><span><strong>Message data</strong>Try the preview</span></a
-      >
-      <div class="partners">
-        <span
-          ><img
-            class="mark"
-            src="brands/whatsapp.png"
-            alt=""
-            width="24"
-            height="24"
-          />WhatsApp Business</span
-        ><span
-          ><svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
-            />
-            <path
-              d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
-            />
-            <path
-              d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
-            /></svg
-          >Read-only access</span
-        ><span
-          ><svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
-            /></svg
-          >Daily metrics</span
-        >
       </div>
     </header>
-    <main class="wrap">
-      <div id="preview">
-        <div class="story">
-          <small
-            ><svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="m18 16 4-4-4-4" />
-              <path d="m6 8-4 4 4 4" />
-              <path d="m14.5 4-5 16" /></svg
-            >Business analytics CLI · Open source</small
-          >
-          <h2>Review account health without sending a message</h2>
-          <p>
-            Switch between example template states. Use the read-only commands
-            below to check your own business numbers, template reviews and
-            delivery metrics.
-          </p>
-        </div>
-        <div
-          role="group"
-          class="showcase list"
-          aria-label="Interactive preview"
-        >
-          <div class="surface">
-            <div class="chrome">
-              <img
-                class="mark"
-                src="brands/whatsapp.png"
-                alt=""
-                width="24"
-                height="24"
-              /><strong>WhatsApp CLI</strong><small>Sample</small>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero-top">
+          <h1>Check your WhatsApp numbers</h1>
+          <p>See quality, reviews and delivery yourself, or hand the checking to your coding agent.</p>
+          <div class="setup">
+            <div class="setup-tabs">
+              <div role="tablist" aria-label="Ways to start" style="display: contents">
+                <button type="button" role="tab" id="way-0" aria-controls="way-agent" aria-selected="true">Agent</button>
+                <button type="button" role="tab" id="way-1" aria-controls="way-install">Install</button>
+                <button type="button" role="tab" id="way-2" aria-controls="way-sign-in">Connect</button>
+              </div>
+              <a href="#setup" class="all-steps">All the steps <svg class="icon" aria-hidden="true"><use href="#down" /></svg></a>
             </div>
-            <div class="stage" aria-live="polite">
-              <div class="scene">
-                <small
-                  ><svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
-                    />
-                    <path
-                      d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
-                    />
-                    <path
-                      d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
-                    />
-                  </svg>
-                  Approved</small
-                ><b>Order updates</b><span>Ready to use</span
-                ><code
-                  ><svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  order_shipped · en_US</code
-                >
+            <div class="setup-ways">
+              <div class="way" role="tabpanel" id="way-agent" aria-labelledby="way-0">
+                <div>
+                  <p>Send this message to your coding agent.</p>
+                  <span class="what" id="copy-agent">Set up WhatsApp CLI for me. Read https://projects.piyushgambhir.com/<wbr />whatsapp-cli/llms.txt and install it. Let me set the token, and never print it.</span>
+                </div>
+                <div class="way-do">
+                  <button type="button" class="main-button" data-copy="copy-agent"><svg class="icon" aria-hidden="true"><use href="#copy" /></svg><span data-label>Copy message</span></button>
+                  <a href="#setup" class="all-steps">All the steps <svg class="icon" aria-hidden="true"><use href="#down" /></svg></a>
+                </div>
               </div>
-              <div class="scene" hidden>
-                <small
-                  ><svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
-                    />
-                    <path
-                      d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
-                    />
-                    <path
-                      d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
-                    />
-                  </svg>
-                  Pending</small
-                ><b>Appointment reminder</b><span>Under review</span
-                ><code
-                  ><svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  visit_reminder · en_GB</code
-                >
+              <div class="way" role="tabpanel" id="way-install" aria-labelledby="way-1">
+                <div>
+                  <p>For macOS and Linux. Read the script first if you like.</p>
+                  <code class="what" id="copy-install">curl -fsSL https://raw.githubusercontent.com/piyush-gambhir/whatsapp-cli/main/install.sh | sh</code>
+                </div>
+                <div class="way-do">
+                  <button type="button" class="main-button" data-copy="copy-install"><svg class="icon" aria-hidden="true"><use href="#copy" /></svg><span data-label>Copy command</span></button>
+                  <a href="#setup" class="all-steps">All the steps <svg class="icon" aria-hidden="true"><use href="#down" /></svg></a>
+                </div>
               </div>
-              <div class="scene" hidden>
-                <small
-                  ><svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
-                    />
-                    <path
-                      d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"
-                    />
-                    <path
-                      d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"
-                    />
-                  </svg>
-                  Rejected</small
-                ><b>Seasonal offer</b><span>Needs revision</span
-                ><code
-                  ><svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  summer_offer · en_US</code
-                >
+              <div class="way" role="tabpanel" id="way-sign-in" aria-labelledby="way-2">
+                <div>
+                  <p>From your WhatsApp Business Account. Nothing is saved to disk.</p>
+                  <code class="what" id="copy-sign-in">export WHATSAPP_ACCESS_TOKEN=your-token
+export WHATSAPP_BUSINESS_ACCOUNT_ID=your-account-id</code>
+                </div>
+                <div class="way-do">
+                  <button type="button" class="main-button" data-copy="copy-sign-in"><svg class="icon" aria-hidden="true"><use href="#copy" /></svg><span data-label>Copy commands</span></button>
+                  <a href="#setup" class="all-steps">All the steps <svg class="icon" aria-hidden="true"><use href="#down" /></svg></a>
+                </div>
               </div>
-            </div>
-            <div class="switch" role="group" aria-label="Preview options">
-              <button aria-pressed="true">Approved</button
-              ><button aria-pressed="false">Pending</button
-              ><button aria-pressed="false">Rejected</button>
             </div>
           </div>
         </div>
-      </div>
-      <section id="examples">
-        <div>
-          <h2>Commands</h2>
-          <div class="choices" role="group" aria-label="Examples">
-            <button aria-controls="panel-0" aria-pressed="true">Numbers</button
-            ><button aria-controls="panel-1" aria-pressed="false">
-              Templates</button
-            ><button aria-controls="panel-2" aria-pressed="false">
-              Analytics
+        <!-- dots -->
+      </section>
+
+      <section id="examples" class="wrap">
+        <h2>Is everything still getting through?</h2>
+        <p class="lead">Real commands with sample data. Nothing runs on your account.</p>
+        <div class="demo">
+          <div class="demo-tabs" role="tablist" aria-label="Command examples">
+            <button type="button" role="tab" id="ask-0" aria-controls="session-0" aria-selected="true">Numbers</button>
+            <button type="button" role="tab" id="ask-1" aria-controls="session-1">Templates</button>
+            <button type="button" role="tab" id="ask-2" aria-controls="session-2">Delivery</button>
+          </div>
+          <div class="demo-body">
+            <div class="session" role="tabpanel" id="session-0" aria-labelledby="ask-0">
+              <div class="asked">
+                <h3>Are our numbers healthy?</h3>
+                <div>
+                  <div class="line"><code>whatsapp numbers list | jq -c '.data[] | [.verified_name, .display_phone_number, .quality_rating]'</code></div>
+                </div>
+                <p class="soft">Acme Orders is green. Acme Support is yellow, so keep an eye on what it sends.</p>
+              </div>
+              <div class="result">
+                <div class="result-bar"><h4>Sample result</h4><button type="button" class="raw" aria-pressed="false">Raw output</button></div>
+                <div class="views">
+                  <pre class="terminal" tabindex="0" aria-label="Terminal output">["Acme Orders","+1 555-014-0101","GREEN"]
+["Acme Support","+1 555-014-0102","YELLOW"]</pre>
+                  <div class="scene">
+                    <p class="scene-top"><span>Quality rating</span><span>2 numbers</span></p>
+                    <div class="row"><svg class="icon soft" aria-hidden="true"><use href="#phone" /></svg><span><b>Acme Orders</b><small>+1 555-014-0101</small></span><b class="pill good">Green</b></div>
+                    <div class="row"><svg class="icon soft" aria-hidden="true"><use href="#phone" /></svg><span><b>Acme Support</b><small>+1 555-014-0102</small></span><b class="pill warn">Yellow</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="session" role="tabpanel" id="session-1" aria-labelledby="ask-1">
+              <div class="asked">
+                <h3>Why can’t we send the summer offer?</h3>
+                <div>
+                  <div class="line"><code>whatsapp templates list --status rejected | jq -c '.data[] | {name, category, rejected_reason}'</code></div>
+                </div>
+                <p class="soft">Meta turned the template down. The reason it gives is INVALID_FORMAT, so fix the format and send it for review again.</p>
+              </div>
+              <div class="result">
+                <div class="result-bar"><h4>Sample result</h4><button type="button" class="raw" aria-pressed="false">Raw output</button></div>
+                <div class="views">
+                  <pre class="terminal" tabindex="0" aria-label="Terminal output">{"name":"summer_offer","category":"MARKETING","rejected_reason":"INVALID_FORMAT"}</pre>
+                  <div class="scene">
+                    <p class="scene-top"><span>Rejected templates</span><span>1</span></p>
+                    <div class="row bubble"><span><b>summer_offer</b><small>Marketing</small></span></div>
+                    <div class="row reason"><span><small>Rejected because</small><b>INVALID_FORMAT</b></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="session" role="tabpanel" id="session-2" aria-labelledby="ask-2">
+              <div class="asked">
+                <h3>Did last week’s messages arrive?</h3>
+                <div>
+                  <div class="line"><code>whatsapp analytics messages --from 2026-12-21 --to 2026-12-26 | jq -c '.analytics.data_points[] | [(.start | todate | .[:10]), .sent, .delivered]'</code></div>
+                </div>
+                <p class="soft">Nearly all of them. 8,310 of 8,530 messages were delivered from Monday to Friday, which is 97.4%.</p>
+              </div>
+              <div class="result">
+                <div class="result-bar"><h4>Sample result</h4><button type="button" class="raw" aria-pressed="false">Raw output</button></div>
+                <div class="views">
+                  <pre class="terminal" tabindex="0" aria-label="Terminal output">["2026-12-21",1840,1793]
+["2026-12-22",1912,1868]
+["2026-12-23",2105,2041]
+["2026-12-24",1496,1459]
+["2026-12-25",1177,1149]</pre>
+                  <div class="scene">
+                    <p class="scene-top"><span>Delivered, 21 to 25 December</span><span>8,310 of 8,530</span></p>
+                    <div class="days"><div><b>1,793</b><i style="--sent: 87.4%; --got: 97.4%"></i><small>Mon</small></div><div><b>1,868</b><i style="--sent: 90.8%; --got: 97.7%"></i><small>Tue</small></div><div><b>2,041</b><i style="--sent: 100.0%; --got: 97.0%"></i><small>Wed</small></div><div><b>1,459</b><i style="--sent: 71.1%; --got: 97.5%"></i><small>Thu</small></div><div><b>1,149</b><i style="--sent: 55.9%; --got: 97.6%"></i><small>Fri</small></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cards">
+        <div class="wrap">
+          <h2>Every card is one command</h2>
+          <p class="lead">Pick one to copy the command behind it. <span class="motion">Or throw it.</span></p>
+        </div>
+        <ul class="fan">
+          <li>
+            <button type="button" aria-label="Copy whatsapp numbers list" data-command="whatsapp numbers list" style="--fill: #fff">
+              <svg viewBox="0 0 200 214" aria-hidden="true">
+                <text class="t1" x="16" y="34">Acme Orders</text>
+                <text class="t2" y="66"><tspan x="16">+1 555</tspan><tspan x="16" dy="22">014 0101</tspan></text>
+                <rect x="12" y="106" width="176" height="42" rx="10" style="fill: var(--card-good)" /><circle cx="34" cy="127" r="10" fill="#fff" /><path class="stroke" d="m29.500 127.500 3.200 3.200 6-6.800" stroke-width="2.4" style="stroke: var(--card-good)" /><text class="t1 on-dark" x="54" y="131.500">Quality is green</text>
+                <text class="faint" x="16" y="175">Status</text><text class="strong end" x="184" y="175">Connected</text>
+                <text class="faint" x="16" y="198">Messaging limit</text><text class="strong end" x="184" y="198">10K</text>
+              </svg>
+              <span class="fan-command"><code data-label><span>whatsapp</span> <span>numbers</span> <span>list</span></code><svg class="icon" aria-hidden="true"><use href="#copy" /></svg></span>
             </button>
+          </li>
+          <li>
+            <button type="button" aria-label="Copy whatsapp templates list --status approved" data-command="whatsapp templates list --status approved" style="--fill: var(--highlight)">
+              <svg viewBox="0 0 200 214" aria-hidden="true">
+                <text class="t2" y="38"><tspan x="16">Ready to send</tspan></text>
+                <path d="M28 56h144a12 12 0 0 1 12 12v74a12 12 0 0 1-12 12H62l-18 14v-14H28a12 12 0 0 1-12-12V68a12 12 0 0 1 12-12Z" style="fill: var(--card-ink)" />
+                <text class="t2 on-dark" x="30" y="88">order_shipped</text><text class="fog" x="30" y="110">Utility</text><text class="fog" x="30" y="132">en_US</text>
+                <path class="stroke" d="m128 128 7 7 13-15m-3 13 2 2 13-15" stroke-width="3.500" style="stroke: var(--accent)" />
+                <text x="16" y="198">Quality</text><text class="strong end" x="184" y="198">Green</text>
+              </svg>
+              <span class="fan-command"><code data-label><span>whatsapp</span> <span>templates</span> <span>list</span> <span>--status</span> <span>approved</span></code><svg class="icon" aria-hidden="true"><use href="#copy" /></svg></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" aria-label="Copy whatsapp templates list --status rejected" data-command="whatsapp templates list --status rejected" style="--fill: var(--card-coral)">
+              <svg viewBox="0 0 200 214" aria-hidden="true">
+                <text class="t2" y="38"><tspan x="16">Meta said no</tspan></text>
+                <rect x="12" y="56" width="176" height="148" rx="12" fill="#fff" />
+                <text class="strong" x="26" y="82">summer_offer</text><text class="faint" x="26" y="99">Marketing, en_US</text>
+                <path d="M26 114H174" class="stroke" stroke-dasharray="3 4" />
+                <circle cx="46" cy="146" r="17" style="fill: var(--card-bad)" /><path class="stroke" d="m39.500 139.500 13 13m0-13-13 13" stroke-width="4" style="stroke: #fff" />
+                <text class="t1" x="74" y="151">Rejected</text>
+                <text class="strong bad" x="26" y="188">INVALID_FORMAT</text>
+              </svg>
+              <span class="fan-command"><code data-label><span>whatsapp</span> <span>templates</span> <span>list</span> <span>--status</span> <span>rejected</span></code><svg class="icon" aria-hidden="true"><use href="#copy" /></svg></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" aria-label="Copy whatsapp analytics messages --granularity DAY" data-command="whatsapp analytics messages --granularity DAY" style="--fill: var(--accent)">
+              <svg viewBox="0 0 200 214" aria-hidden="true">
+                <text class="t1" x="16" y="34">Delivered</text><text class="t3" x="14" y="76">97.4%</text>
+                <rect x="16" y="109.1" width="28" height="76.9" rx="6" style="fill: var(--card-ink)" /><text class="small" x="30" y="203" text-anchor="middle">Mon</text>
+                <rect x="51" y="106.1" width="28" height="79.9" rx="6" style="fill: var(--card-ink)" /><text class="small" x="65" y="203" text-anchor="middle">Tue</text>
+                <rect x="86" y="98.0" width="28" height="88.0" rx="6" style="fill: var(--card-ink)" /><text class="small" x="100" y="203" text-anchor="middle">Wed</text>
+                <rect x="121" y="123.5" width="28" height="62.5" rx="6" style="fill: var(--card-ink)" /><text class="small" x="135" y="203" text-anchor="middle">Thu</text>
+                <rect x="156" y="136.8" width="28" height="49.2" rx="6" style="fill: var(--card-ink)" /><text class="small" x="170" y="203" text-anchor="middle">Fri</text>
+              </svg>
+              <span class="fan-command"><code data-label><span>whatsapp</span> <span>analytics</span> <span>messages</span> <span>--granularity</span> <span>DAY</span></code><svg class="icon" aria-hidden="true"><use href="#copy" /></svg></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="dark" aria-label="Copy whatsapp analytics pricing --dimension PRICING_CATEGORY" data-command="whatsapp analytics pricing --dimension PRICING_CATEGORY" style="--fill: var(--card-deep)">
+              <svg viewBox="0 0 200 214" aria-hidden="true">
+                <text class="t2" y="38"><tspan x="16">What it cost</tspan></text>
+                <text class="t1" x="16" y="74">Marketing</text><text class="fog" x="16" y="90">2,100 delivered</text><text class="t2 end" x="184" y="82" style="fill: var(--highlight)">$52.50</text>
+                <path class="stroke" d="M16 104H184" stroke-width="2" style="stroke: var(--card-deeper)" />
+                <text class="t1" x="16" y="128">Utility</text><text class="fog" x="16" y="144">5,160 delivered</text><text class="t2 end" x="184" y="136">$20.64</text>
+                <path class="stroke" d="M16 158H184" stroke-width="2" style="stroke: var(--card-deeper)" />
+                <text class="t1" x="16" y="182">Authentication</text><text class="fog" x="16" y="198">1,050 delivered</text><text class="t2 end" x="184" y="190">$4.20</text>
+              </svg>
+              <span class="fan-command"><code data-label><span>whatsapp</span> <span>analytics</span> <span>pricing</span> <span>--dimension</span> <span>PRICING_CATEGORY</span></code><svg class="icon" aria-hidden="true"><use href="#copy" /></svg></span>
+            </button>
+          </li>
+        </ul>
+        <button type="button" class="next-card"><svg class="icon" aria-hidden="true"><use href="#shuffle" /></svg>Next card</button>
+      </section>
+
+      <section class="wrap">
+        <h2>It can look. It can’t send.</h2>
+        <div class="panel gate gate-still">
+          <p class="soft">Every request to WhatsApp is a GET. No command sends a message or edits a template, so there is no switch to forget.</p>
+          <div aria-hidden="true">
+            <div class="gate-ends"><span>Your agent</span><span>WhatsApp</span></div>
+            <div class="gate-field">
+              <div class="gate-lane"><span class="gate-command">numbers list</span></div>
+              <div class="gate-lane"><span class="gate-command">templates list</span></div>
+              <div class="gate-lane"><span class="gate-command">analytics messages</span></div>
+              <div class="gate-lane"><span class="gate-command">account get</span></div>
+              <div class="gate-post"><img class="logo" src="brands/whatsapp.png" alt="" width="48" height="48" /><span>GET only</span></div>
+            </div>
           </div>
         </div>
-        <div aria-live="polite" style="min-width: 0">
-          <div class="example" id="panel-0">
-            <pre><code>whatsapp numbers list</code></pre>
-            <p>
-              Check the quality rating and messaging limit for each business
-              number.
-            </p>
+        <div class="proofs">
+          <div>
+            <h3>There is nothing to send with</h3>
+            <p>Ask what a send command would do and it tells you there isn’t one. This check works offline.</p>
+            <pre class="terminal">whatsapp commands resolve -- messages send
+<span class="stop">Error: arguments do not name a runnable whatsapp command</span></pre>
           </div>
-          <div class="example" id="panel-1" hidden>
-            <pre><code>whatsapp templates list --status rejected</code></pre>
-            <p>
-              Filter templates by their review status to find ones that need
-              attention.
-            </p>
+          <div>
+            <h3>Typos never reach Meta</h3>
+            <p>Dates, countries and phone numbers are checked on your machine before a request goes out.</p>
+            <pre class="terminal">whatsapp analytics pricing --country USA
+<span class="stop">Error: --country takes 2-letter codes such as IN or US, not "USA"</span></pre>
           </div>
-          <div class="example" id="panel-2" hidden>
-            <pre><code>whatsapp analytics messages --granularity DAY</code></pre>
-            <p>Read messaging activity one day at a time.</p>
+          <div>
+            <h3>Errors say whose fault it is</h3>
+            <p>A mistake of yours, an answer from Meta and a dead connection each have their own exit code.</p>
+            <pre class="terminal">whatsapp numbers get 999; echo $?
+<span class="stop">Error: graph API 400 (code 100, subcode 33): Unsupported get request. Object with ID '999' does not exist [trace AbC123]</span>
+<span class="dim">3</span></pre>
           </div>
         </div>
       </section>
-      <section id="setup">
+
+      <section id="setup" class="wrap split">
         <div>
-          <h2>Get started</h2>
+          <h2>Set it up yourself</h2>
           <p>
-            Run in a local checkout with Go 1.27+ and Make. Set
-            WHATSAPP_ACCESS_TOKEN and WHATSAPP_BUSINESS_ACCOUNT_ID in your
-            shell. Use a system user token with whatsapp_business_management.
+            Your agent can do all of this except get the token. On Windows,
+            <a class="link" href="https://github.com/piyush-gambhir/whatsapp-cli/releases">download a release</a>.
+            To build it from source, follow the
+            <a class="link" href="https://github.com/piyush-gambhir/whatsapp-cli#install">project guide</a>.
           </p>
         </div>
-        <div class="install">
-          <pre><code>make install</code></pre>
-          <button class="copy">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-              <path
-                d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
-              /></svg
-            ><span aria-live="polite">Copy</span>
-          </button>
-        </div>
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>Install it</h3>
+              <p>This puts the latest release in ~/.local/bin, after checking the download. Make sure that folder is on your PATH.</p>
+              <div class="line"><code>curl -fsSL https://raw.githubusercontent.com/piyush-gambhir/whatsapp-cli/main/install.sh | sh</code></div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Teach your agent</h3>
+              <p>This adds a skill, so the agent knows the commands from the start.</p>
+              <div class="line"><code>npx skills add piyush-gambhir/whatsapp-cli@whatsapp</code></div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Connect your account</h3>
+              <p>Use a system user token with the whatsapp_business_management permission. Meta Business settings has both values.</p>
+              <div class="line"><code>export WHATSAPP_ACCESS_TOKEN=your-token</code></div>
+              <div class="line"><code>export WHATSAPP_BUSINESS_ACCOUNT_ID=your-account-id</code></div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Check that it works</h3>
+              <p>You get JSON back, exactly as Meta sent it, without the links that could hold your token.</p>
+              <div class="line"><code>whatsapp account get</code></div>
+              <pre class="terminal" tabindex="0" aria-label="Output">{
+  "id": "102900000000000",
+  "name": "Acme",
+  "timezone_id": "1",
+  "message_template_namespace": "acme_ns",
+  "account_review_status": "APPROVED",
+  "currency": "USD"
+}</pre>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Look at your numbers</h3>
+              <p>Each one comes with its quality rating, status and messaging limit.</p>
+              <div class="line"><code>whatsapp numbers list</code></div>
+            </div>
+          </li>
+        </ol>
       </section>
-      <section id="commands">
+
+      <section id="commands" class="wrap split">
         <div>
-          <h2>Command reference</h2>
-          <label
-            >Find a command<input
-              type="text"
-              placeholder="Search commands or flags"
-              autocomplete="off"
-          /></label>
+          <h2>Every command</h2>
+          <p>All of them, from the program’s own help.</p>
+          <label class="search"><span class="sr-only">Find a command</span><svg class="icon" aria-hidden="true"><use href="#search" /></svg><input type="search" placeholder="Search commands or flags" autocomplete="off" spellcheck="false" /></label>
           <p role="status"></p>
         </div>
-        <div class="entries"><!-- reference --></div>
+        <div class="reference"><!-- reference --></div>
       </section>
-      <section class="notes">
+
+      <section id="questions" class="wrap split">
         <div>
           <h2>Common questions</h2>
-          <a href="https://github.com/piyush-gambhir/whatsapp-cli#readme"
-            ><svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M12 5v16" />
-              <path
-                d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"
-              />
-            </svg>
-            Project guide
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M7 7h10v10" />
-              <path d="M7 17 17 7" /></svg
-          ></a>
+          <p>More in the <a class="link" href="https://github.com/piyush-gambhir/whatsapp-cli#readme">project guide</a>.</p>
         </div>
-        <div>
+        <div class="questions">
           <details>
-            <summary>
-              What permissions do I need?<svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </summary>
-            <p>
-              Set a system user token with whatsapp_business_management and the
-              business account ID. Store both outside source control.
-            </p>
+            <summary>What permissions do I need?<svg class="icon" aria-hidden="true"><use href="#down" /></svg></summary>
+            <p>A system user token with <code>whatsapp_business_management</code>, plus the ID of your business account. It doesn’t need permission to send messages, so don’t give it that.</p>
           </details>
           <details>
-            <summary>
-              Can it contact a customer?<svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </summary>
-            <p>
-              The CLI only reads Graph API data. It cannot send a message, edit
-              templates or change a phone number.
-            </p>
+            <summary>Can it contact a customer?<svg class="icon" aria-hidden="true"><use href="#down" /></svg></summary>
+            <p>No. It only reads. It can’t send a message, edit a template or change a phone number.</p>
           </details>
           <details>
-            <summary>
-              Can I check a command offline?<svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </summary>
-            <p>
-              Run whatsapp commands resolve -- numbers list to see the operation
-              without contacting the Graph API.
-            </p>
+            <summary>Can I check a command offline?<svg class="icon" aria-hidden="true"><use href="#down" /></svg></summary>
+            <p>Yes. <code>whatsapp commands resolve -- numbers list</code> shows what would run, without a token and without contacting Meta.</p>
+          </details>
+          <details>
+            <summary>Where does my token go?<svg class="icon" aria-hidden="true"><use href="#down" /></svg></summary>
+            <p>Into a request header, and nowhere else. It is never put in a web address or written to disk, and links in Meta’s answers that could contain it are removed.</p>
           </details>
         </div>
       </section>
+
+      <section class="wrap split">
+        <div>
+          <h2>More like this</h2>
+          <p>Same idea, other tools.</p>
+        </div>
+        <ul class="sisters">
+          <!-- sisters -->
+        </ul>
+      </section>
     </main>
-    <footer>
+
+    <footer class="site-footer">
       <div class="wrap">
-        <a href="#top" class="brand"
-          ><img
-            class="mark"
-            src="brands/whatsapp.png"
-            alt=""
-            width="24"
-            height="24"
-          />WhatsApp CLI</a
-        ><a href="#commands">Documentation</a
-        ><a href="https://github.com/piyush-gambhir/whatsapp-cli/issues"
-          >Issues
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M7 7h10v10" />
-            <path d="M7 17 17 7" /></svg
-        ></a>
-      </div>
-      <div class="credit">
-        Independent project. Product names and logos belong to their respective
-        owners. <a href="brands/sources.md">Logo sources</a>
+        <nav class="links" aria-label="Footer">
+          <a href="#commands">Commands</a>
+          <a href="https://github.com/piyush-gambhir/whatsapp-cli">GitHub</a>
+          <a href="https://github.com/piyush-gambhir/whatsapp-cli/releases">Releases</a>
+          <a href="https://github.com/piyush-gambhir/whatsapp-cli/issues">Issues</a>
+          <a href="https://github.com/piyush-gambhir/whatsapp-cli/blob/main/LICENSE">License</a>
+          <a href="https://github.com/piyush-gambhir/whatsapp-cli/blob/main/whatsapp/SKILL.md">Agent skill</a>
+          <a href="llms.txt">llms.txt</a>
+          <a href="brands/sources.md">Logo sources</a>
+        </nav>
+        <p>WhatsApp CLI is an independent, open-source project. It is not affiliated with, endorsed by, or sponsored by Meta or WhatsApp. Product names and logos belong to their respective owners.</p>
+        <p>Built by <a class="link" href="https://www.piyushgambhir.com">Piyush Gambhir</a>.</p>
       </div>
     </footer>
+    <p id="status" class="sr-only" role="status"></p>
   </body>
 </html>
