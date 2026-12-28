@@ -20,7 +20,11 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <script type="module" src="site.js"></script>
+    <script
+      type="module"
+      src="site.js"
+      onerror="document.documentElement.classList.remove('js')"
+    ></script>
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -70,7 +74,7 @@
                   <a href="#setup" class="all-steps">All the steps <svg class="icon" aria-hidden="true"><use href="#down" /></svg></a>
                 </div>
               </div>
-              <div class="way" role="tabpanel" id="way-install" aria-labelledby="way-1">
+              <div class="way off" role="tabpanel" id="way-install" aria-labelledby="way-1">
                 <div>
                   <p>For macOS and Linux. Read the script first if you like.</p>
                   <code class="what" id="copy-install">curl -fsSL https://raw.githubusercontent.com/piyush-gambhir/whatsapp-cli/main/install.sh | sh</code>
@@ -80,9 +84,9 @@
                   <a href="#setup" class="all-steps">All the steps <svg class="icon" aria-hidden="true"><use href="#down" /></svg></a>
                 </div>
               </div>
-              <div class="way" role="tabpanel" id="way-sign-in" aria-labelledby="way-2">
+              <div class="way off" role="tabpanel" id="way-sign-in" aria-labelledby="way-2">
                 <div>
-                  <p>From your WhatsApp Business Account. Nothing is saved to disk.</p>
+                  <p>From your WhatsApp Business Account. Your token is never saved to disk.</p>
                   <code class="what" id="copy-sign-in">export WHATSAPP_ACCESS_TOKEN=your-token
 export WHATSAPP_BUSINESS_ACCOUNT_ID=your-account-id</code>
                 </div>
@@ -129,7 +133,7 @@ export WHATSAPP_BUSINESS_ACCOUNT_ID=your-account-id</code>
               </div>
             </div>
 
-            <div class="session" role="tabpanel" id="session-1" aria-labelledby="ask-1">
+            <div class="session off" role="tabpanel" id="session-1" aria-labelledby="ask-1">
               <div class="asked">
                 <h3>Why can’t we send the summer offer?</h3>
                 <div>
@@ -150,7 +154,7 @@ export WHATSAPP_BUSINESS_ACCOUNT_ID=your-account-id</code>
               </div>
             </div>
 
-            <div class="session" role="tabpanel" id="session-2" aria-labelledby="ask-2">
+            <div class="session off" role="tabpanel" id="session-2" aria-labelledby="ask-2">
               <div class="asked">
                 <h3>Did last week’s messages arrive?</h3>
                 <div>
@@ -180,7 +184,7 @@ export WHATSAPP_BUSINESS_ACCOUNT_ID=your-account-id</code>
       <section class="cards">
         <div class="wrap">
           <h2>Every card is one command</h2>
-          <p class="lead">Pick one to copy the command behind it. <span class="motion">Or throw it.</span></p>
+          <p class="lead needs-js">Pick one to copy the command behind it. <span class="motion">Or throw it.</span></p>
         </div>
         <ul class="fan">
           <li>
@@ -253,7 +257,7 @@ export WHATSAPP_BUSINESS_ACCOUNT_ID=your-account-id</code>
 
       <section class="wrap">
         <h2>It can look. It can’t send.</h2>
-        <div class="panel gate gate-still">
+        <div class="panel gate">
           <p class="soft">Every request to WhatsApp is a GET. No command sends a message or edits a template, so there is no switch to forget.</p>
           <div aria-hidden="true">
             <div class="gate-ends"><span>Your agent</span><span>WhatsApp</span></div>
@@ -267,19 +271,19 @@ export WHATSAPP_BUSINESS_ACCOUNT_ID=your-account-id</code>
           </div>
         </div>
         <div class="proofs">
-          <div>
+          <div class="proof">
             <h3>There is nothing to send with</h3>
             <p>Ask what a send command would do and it tells you there isn’t one. This check works offline.</p>
             <pre class="terminal">whatsapp commands resolve -- messages send
 <span class="stop">Error: arguments do not name a runnable whatsapp command</span></pre>
           </div>
-          <div>
+          <div class="proof">
             <h3>Typos never reach Meta</h3>
             <p>Dates, countries and phone numbers are checked on your machine before a request goes out.</p>
             <pre class="terminal">whatsapp analytics pricing --country USA
 <span class="stop">Error: --country takes 2-letter codes such as IN or US, not "USA"</span></pre>
           </div>
-          <div>
+          <div class="proof">
             <h3>Errors say whose fault it is</h3>
             <p>A mistake of yours, an answer from Meta and a dead connection each have their own exit code.</p>
             <pre class="terminal">whatsapp numbers get 999; echo $?
@@ -303,7 +307,7 @@ export WHATSAPP_BUSINESS_ACCOUNT_ID=your-account-id</code>
           <li>
             <div>
               <h3>Install it</h3>
-              <p>This puts the latest release in ~/.local/bin, after checking the download. Make sure that folder is on your PATH.</p>
+              <p>This puts the latest release in ~/.local/bin. Make sure that folder is on your PATH.</p>
               <div class="line"><code>curl -fsSL https://raw.githubusercontent.com/piyush-gambhir/whatsapp-cli/main/install.sh | sh</code></div>
             </div>
           </li>
@@ -337,24 +341,20 @@ export WHATSAPP_BUSINESS_ACCOUNT_ID=your-account-id</code>
 }</pre>
             </div>
           </li>
-          <li>
-            <div>
-              <h3>Look at your numbers</h3>
-              <p>Each one comes with its quality rating, status and messaging limit.</p>
-              <div class="line"><code>whatsapp numbers list</code></div>
-            </div>
-          </li>
         </ol>
       </section>
 
-      <section id="commands" class="wrap split">
+      <section id="commands" class="wrap split folded">
         <div>
           <h2>Every command</h2>
           <p>All of them, from the program’s own help.</p>
           <label class="search"><span class="sr-only">Find a command</span><svg class="icon" aria-hidden="true"><use href="#search" /></svg><input type="search" placeholder="Search commands or flags" autocomplete="off" spellcheck="false" /></label>
           <p role="status"></p>
         </div>
-        <div class="reference"><!-- reference --></div>
+        <div>
+          <div class="reference"><!-- reference --></div>
+          <button type="button" class="show-all">Show all the commands</button>
+        </div>
       </section>
 
       <section id="questions" class="wrap split">
@@ -377,7 +377,7 @@ export WHATSAPP_BUSINESS_ACCOUNT_ID=your-account-id</code>
           </details>
           <details>
             <summary>Where does my token go?<svg class="icon" aria-hidden="true"><use href="#down" /></svg></summary>
-            <p>Into a request header, and nowhere else. It is never put in a web address or written to disk, and links in Meta’s answers that could contain it are removed.</p>
+            <p>Into a request header, and nowhere else. It is never put in a web address or written to disk, and links in Meta’s answers that could contain it are removed. When a command fails, the program leaves a scrubbed note of that command and its error on your machine. Only <code>whatsapp report-bug</code> sends the note, as part of a public GitHub issue. Set <code>WHATSAPP_NO_BUG_REPORTS=1</code> to turn off both.</p>
           </details>
         </div>
       </section>
